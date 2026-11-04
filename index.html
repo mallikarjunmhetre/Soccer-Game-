@@ -181,12 +181,7 @@
     }
 
     .overlay-msg {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2rem, 7vw, 3.8rem);
-      font-weight: 900;
-      text-align: center;
-      letter-spacing: 3px;
-      opacity: 0;
+      font-family: 'Orbitron',
       transform: scale(0.6);
       transition: opacity .25s, transform .3s cubic-bezier(.17,.67,.35,1.4);
       pointer-events: none;
@@ -207,16 +202,9 @@
       font-family: 'Orbitron', sans-serif;
       font-size: clamp(0.9rem, 3vw, 1.3rem);
       font-weight: 700;
-      letter-spacing: 2px;
+      lett
       color: var(--gold);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity .3s .15s, transform .3s .15s;
-    }
-    #streak-banner.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  
 
     /* Confetti canvas */
     #confettiCanvas {
