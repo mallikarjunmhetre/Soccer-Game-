@@ -1534,28 +1534,9 @@
     ctx.fill();
 
     // Jersey number
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold ' + Math.round(w * 0.28) + 'px Outfit';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('1', 0, h * 0.47);
-
-    // Arms
-    const armAngle = gk.diving
-      ? (gk.diveX > FIELD.gkRestX ? 0.85 : -0.85) * easeOut(gk.diveProgress)
-      : 0;
-    ctx.save();
-    ctx.rotate(armAngle);
-    ctx.strokeStyle = '#e74c3c';
-    ctx.lineWidth = 10;
-    ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(-w / 2, h * 0.3); ctx.lineTo(-w / 2 - 20, h * 0.52); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(w / 2,  h * 0.3); ctx.lineTo(w / 2 + 20,  h * 0.52); ctx.stroke();
-    ctx.restore();
-
-    // Gloves
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath(); ctx.arc(-w / 2 - 20, h * 0.52, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 
+      ? (gk.diveX > FIELD.gkRestX ? 0.85 : 
+    ctx.beginPath(); ctx.moveTo(-w /
     ctx.beginPath(); ctx.arc(w / 2 + 20,  h * 0.52, 9, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#d97706';
     ctx.lineWidth = 1.2;
@@ -1579,9 +1560,7 @@
     ctx.fill();
     // Cap brim
     ctx.fillStyle = '#2563eb';
-    ctx.fillRect(-22, h * 0.09 + 4, 44, 5);
-
-    // Eyes
+    ctx.fillRe
     ctx.fillStyle = '#111';
     ctx.beginPath(); ctx.arc(-6.5, h * 0.12, 3.2, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(6.5,  h * 0.12, 3.2, 0, Math.PI * 2); ctx.fill();
@@ -1606,8 +1585,7 @@
   function drawBall() {
     const s  = ball.scale;
     const bx = ball.x;
-    const by = ball.y;
-    const r  = ball.r * s;
+  
 
     ctx.save();
     ctx.translate(bx, by);
@@ -1633,7 +1611,7 @@
     // Black pentagon patches
     ctx.fillStyle = '#1f2937';
     drawPentagon(ctx, 0, 0, r * 0.33);
-    const pAngles = [0, (Math.PI * 2 / 5), (Math.PI * 4 / 5), (Math.PI * 6 / 5), (Math.PI * 8 / 5)];
+    const pAngles = [0, (Math.PI * 2 / 5), (h.PI * 8 / 5)];
     pAngles.forEach(function(a) {
       drawPentagon(ctx, Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.27);
     });
@@ -1656,9 +1634,7 @@
       if (i === 0) c.moveTo(Math.cos(a) * size, Math.sin(a) * size);
       else         c.lineTo(Math.cos(a) * size, Math.sin(a) * size);
     }
-    c.closePath();
-    c.fill();
-    c.restore();
+    c.
   }
 
   /* ----------------------------------------------------------------
@@ -1682,8 +1658,6 @@
       fg.addColorStop(1, '#f59e0b');
       ctx.fillStyle = fg;
       roundRect(ctx, barX, barY, fillW, barH, 4);
-      ctx.fill();
-    }
 
     // Label
     const remaining = state.maxShots - state.shots;
@@ -1694,7 +1668,7 @@
     ctx.fillText(remaining + ' shots remaining', W - 22, barY - 4);
 
     // Difficulty indicator
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.f
     ctx.textAlign = 'left';
     ctx.fillText('DIFFICULTY: ' + state.difficulty.toUpperCase(), 22, barY - 4);
   }
@@ -1719,7 +1693,7 @@
     c.moveTo(x + r, y);
     c.arcTo(x + w, y,     x + w, y + h, r);
     c.arcTo(x + w, y + h, x,     y + h, r);
-    c.arcTo(x,     y + h, x,     y,     r);
+    c.arcTo(x,     y +
     c.arcTo(x,     y,     x + w, y,     r);
     c.closePath();
   }
@@ -1734,13 +1708,7 @@
   }
   requestAnimationFrame(idleLoop);
 
-  /* ================================================================
-     INITIAL RENDER
-  ================================================================ */
-  drawScene();
-  updateScoreboard();
-  updateStatsUI();
-
+  /* ========================
 })(); // end IIFE
 </script>
 </body>
